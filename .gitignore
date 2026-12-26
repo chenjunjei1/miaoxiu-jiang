@@ -1,0 +1,15 @@
+# 运行产物
+修复日志_*.txt
+扫描报告_*.txt
+*.log
+
+# 编译产物
+*.exe
+*.pdb
+obj/
+bin/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
