@@ -1,18 +1,20 @@
-# 喵xiu匠 · MiaoXiuJiang
+# 喵修匠 · MiaoXiuJiang
 
-> 一完整的 Windows 游戏环境扫描与修复工具。完全免费、开源、无广告、无会员、不收集数据。
+**一个完全免费的 Windows 游戏环境扫描与修复工具。** 无广告、无会员、无登录、不收集任何数据。
 
-对标付费的「暴喵修复匠」——它解决的问题（运行库缺失、DirectX 报错、DLL 找不到），这里用系统自带能力重新实现了一遍，不花一分钱。
+对标付费的「暴喵修复匠」——它解决的问题（运行库缺失、DirectX 报错、DLL 找不到），这里用系统自带能力重新实现了一遍，一分钱不花。
+
+![license](https://img.shields.io/badge/license-MIT-7A5CDC) ![platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-FFBE78) ![size](https://img.shields.io/badge/size-14%20KB-78D791)
 
 ## 为什么会有这个
 
 游戏装好了却点不开，报 `找不到 d3dx9_43.dll`、`应用程序无法正常启动 0xc000007b`、`缺少 MSVCP140.dll`……这些 90% 是系统运行环境缺东西。
 
-市面上修这个的工具大多要开通 SVIP。但这个活本身没什么黑魔法：装微软官方运行库、补齐 DirectX 运行时、开个长路径开关。既然都是一条命令的事，就自己写了一个。
+市面上修这个的工具大多要开 SVIP。但这个活本身没什么黑魔法：装微软官方运行库、补齐 DirectX 运行时、开个长路径开关。既然都是几行命令的事，就自己写了一个。
 
 ## 功能
 
-一键扫描 **28 项**系统环境，逐条给状态（正常 / 建议修复 / 缺失 / 信息）：
+一键扫描 **28 项**系统环境，逐条给状态（正常 / 建议修复 / 缺失 / 警告 / 信息）：
 
 | 分类 | 检查内容 |
 | --- | --- |
@@ -38,7 +40,7 @@
 
 ## 使用
 
-### 方式一：直接跑脚本（推荐，不用编译）
+### 方式一：直接跑脚本（推荐，不用编译任何东西）
 
 1. 下载本仓库（`Code → Download ZIP`）并解压
 2. 双击 **`运行喵修匠.bat`**
@@ -49,10 +51,10 @@
 
 ### 方式二：编译成 exe
 
-仓库不含预编译的 exe（二进制不进仓库）。自己编一个启动器也很简单，用系统自带的 csc：
+仓库不含预编译的 exe（二进制不进仓库）。自己编一个启动器很简单，用系统自带的 csc：
 
 ```bat
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:喵修匠.exe Program.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /win32manifest:app.manifest /out:喵修匠.exe Program.cs
 ```
 
 `Program.cs` 的内容就是一个 `Process.Start`：
@@ -70,7 +72,7 @@ class P {
 }
 ```
 
-再加一个 `requireAdministrator` 的 manifest 就能双击自动提权。
+`app.manifest` 加一行 `requestedExecutionLevel level="requireAdministrator"` 就能双击自动提权。
 
 ### 方式三：命令行直接跑
 
@@ -91,7 +93,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\MiaoXiuJiang.ps1
 
 **杀毒软件报毒？**
 
-会。它是一个 PowerShell 脚本在调系统修复命令、下载微软安装包，行为和恶意脚本很像，属于误报。脚本只有 700 多行全是明文，自己看一眼就明白。加白名单即可。
+会。它是一个 PowerShell 脚本在调系统修复命令、下载微软安装包，行为和恶意脚本很像，属于误报。脚本只有 700 多行且全是明文，自己看一眼就明白。加白名单即可。
 
 **会删我的文件吗？**
 
